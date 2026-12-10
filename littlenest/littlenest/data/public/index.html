@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LittleNest | Kids Fashion</title><link rel="icon" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&family=Quicksand:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FEF9EC;--lav:#9E7BAE;--lavd:#7d5d8e;--lavl:#EADFF0;--sun:#FCCB66;--sunl:#FFF0C9;--cocoa:#6b4528;--blush:#F9D3C2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--cocoa);font:500 17px/1.6 Quicksand,sans-serif;overflow-x:hidden}
+h1,h2,h3,button,.chip{font-family:Fredoka,sans-serif}
+a{color:inherit}button{cursor:pointer;border:0;font-size:1rem}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 5vw;background:rgba(254,249,236,.92);backdrop-filter:blur(8px);border-bottom:3px dotted var(--lavl)}
+.wm{font:700 1.7rem Fredoka;color:var(--lav);text-decoration:none}.wm i{font-style:normal;color:var(--sun)}
+.links{display:flex;gap:22px;align-items:center}.links a{text-decoration:none;font-weight:700}
+.bag{background:var(--lav);color:#fff;border-radius:99px;padding:8px 18px;font-weight:600;position:relative}
+.bag.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.25) rotate(-6deg)}}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;padding:50px 5vw 90px;min-height:78vh;background:linear-gradient(var(--cream) 60%,var(--lavl))}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.05;margin:0 0 14px;color:var(--lav)}
+.hero h1 span{display:inline-block;opacity:0;animation:pop .6s forwards cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+.script{font:1.7rem Pacifico;color:var(--sun);text-shadow:0 2px 0 #e8a92c33;margin:0 0 22px}
+.btn{display:inline-block;background:var(--sun);color:var(--cocoa);font:600 1.15rem Fredoka;padding:14px 32px;border-radius:99px;text-decoration:none;box-shadow:0 5px 0 #e0a830;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 2px 0 #e0a830}.btn.lav{background:var(--lav);color:#fff;box-shadow:0 5px 0 var(--lavd)}
+.logo{width:100%;max-width:560px;justify-self:center;mix-blend-mode:multiply;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.fl{position:absolute;bottom:-30px;font-size:1.6rem;opacity:.7;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-95vh) rotate(25deg);opacity:0}}
+.cloud{position:absolute;width:130px;height:40px;background:#fff;border-radius:99px;opacity:.8;animation:drift 40s linear infinite}
+.cloud:before{content:"";position:absolute;width:60px;height:60px;background:#fff;border-radius:50%;top:-28px;left:22px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.hill{position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.ribbon{background:var(--lav);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font:600 1.1rem Fredoka;transform:rotate(-1deg);margin:-6px -10px 0}
+.ribbon div{display:inline-block;animation:slide 28s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:70px 5vw}h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0 0 6px;color:var(--lav)}
+.sub{font:1.6rem Caveat;color:var(--cocoa);margin:0 0 26px;font-weight:600}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{background:#fff;border:2px solid var(--lavl);border-radius:99px;padding:8px 20px;color:var(--cocoa);font-weight:600}.chip.on{background:var(--lav);color:#fff;border-color:var(--lav)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:26px}
+.card{background:#fff;border-radius:28px;padding:14px;cursor:pointer;box-shadow:0 6px 0 var(--lavl);transition:transform .25s,box-shadow .25s}
+.card:nth-child(3n+1){border-radius:28px 60px 28px 28px}.card:nth-child(3n+2){border-radius:60px 28px 28px 28px}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 0 var(--sun)}.card:hover .em{animation:wig .6s}
+@keyframes wig{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.pic{position:relative;aspect-ratio:1;border-radius:22px;background:var(--sunl);display:grid;place-items:center;overflow:hidden}
+.card:nth-child(even) .pic{background:var(--lavl)}.card:nth-child(3n) .pic{background:var(--blush)}
+.pic img{width:100%;height:100%;object-fit:cover}.em{font-size:5.5rem}
+.tag{position:absolute;top:10px;left:10px;background:var(--sun);font:600 .85rem Fredoka;padding:3px 12px;border-radius:99px}.tag.sold{background:var(--cocoa);color:#fff}
+.card h3{font-size:1.15rem;margin:12px 6px 0}.pr{margin:2px 6px 6px;font:700 1.15rem Fredoka;color:var(--lavd)}.pr s{color:#b9a68f;font-weight:400;font-size:.95rem;margin-left:6px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;background:var(--sunl)}
+.why div{text-align:center;padding:10px}.why b{font:700 3rem Fredoka;display:block}.why p{font:1.5rem Caveat;margin:0;font-weight:600}
+.track{display:flex;gap:10px;flex-wrap:wrap}input,textarea,select{font:inherit;padding:12px 16px;border:2px solid var(--lavl);border-radius:16px;background:#fff;color:var(--cocoa);width:100%}
+.track input{flex:1;min-width:180px;width:auto}
+footer{background:var(--lav);color:#fff;text-align:center;padding:50px 5vw 90px}footer p{font:1.9rem Pacifico;margin:0 0 8px}footer small{font-size:.95rem}
+.ov{position:fixed;inset:0;background:#4a2f5f66;z-index:40;display:none;justify-content:flex-end;align-items:center}.ov.on{display:flex}
+.drawer{background:var(--cream);width:min(440px,100%);height:100%;overflow:auto;padding:24px;animation:in .3s}@keyframes in{from{transform:translateX(60px);opacity:0}}
+.modal{background:var(--cream);width:min(520px,94%);max-height:92vh;overflow:auto;border-radius:32px;padding:26px;margin:auto;animation:pop .4s cubic-bezier(.3,1.6,.5,1) forwards}
+.x{float:right;background:var(--lavl);border-radius:50%;width:38px;height:38px;color:var(--lavd)}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.sz button{background:#fff;border:2px solid var(--lavl);border-radius:14px;padding:7px 14px;font-weight:600;color:var(--cocoa)}
+.sz button.on{background:var(--sun);border-color:var(--sun)}.sz button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:2px dotted var(--lavl)}.row .em{font-size:2.4rem}.row img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.q{display:inline-flex;gap:8px;align-items:center}.q button{width:28px;height:28px;border-radius:50%;background:var(--lavl);color:var(--lavd);font-weight:700}
+.tot{display:flex;justify-content:space-between;font:600 1.1rem Fredoka;padding:4px 0}.tot.big{font-size:1.5rem;color:var(--lavd)}
+form label{display:block;font-weight:700;margin:12px 0 4px}.cod{background:var(--sunl);border-radius:18px;padding:12px 16px;font-weight:700;margin:14px 0}
+.err{color:#b3261e;font-weight:700;min-height:1.4em}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--cocoa);color:#fff;padding:12px 26px;border-radius:99px;z-index:60;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.toast.on{transform:translate(-50%,0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:30px}.links a:not(.bag){display:none}.logo{order:-1;max-width:380px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span{opacity:1}}
+</style></head><body>
+<nav><a class="wm" href="#">Little<i>Nest</i> 🧸</a><div class="links"><a href="#shop">Shop</a><a href="#track">Track order</a><button class="bag" id="bag" aria-label="Open cart">Cart (<span id="n">0</span>)</button></div></nav>
+<header class="hero" id="hero"><div class="cloud" style="top:12%;animation-delay:-8s"></div><div class="cloud" style="top:48%;animation-delay:-26s;transform:scale(.7)"></div>
+<div><h1 id="h1">Snuggle up in something sweet</h1><p class="script">soft clothes for tiny dreamers</p><a class="btn" href="#shop">Start shopping</a> <a class="btn lav" href="#track">Track my order</a></div>
+<img class="logo" src="/logo.png" alt="LittleNest Kids Fashion logo: a bear peeking over a house roof"><div class="hill"></div></header>
+<div class="ribbon"><div id="rb"></div></div>
+<section id="shop"><h2>Fresh from the nest</h2><p class="sub">pick a size, pay when it arrives</p><div class="chips" id="chips"></div><div class="grid" id="grid"><p>Loading cuteness...</p></div></section>
+<section class="why"><div><b>💛</b><p>Cash on delivery</p></div><div><b>🧸</b><p>Soft, baby-safe fabrics</p></div><div><b>🚚</b><p id="shipmsg">Delivery across Pakistan</p></div></section>
+<section id="track"><h2>Where is my parcel?</h2><p class="sub">enter your order number and phone</p><form class="track" id="tf"><input id="tno" placeholder="Order number (LN-1001)" required><input id="tph" placeholder="Phone number" required><button class="btn lav">Check status</button></form><p id="tres" style="font:700 1.2rem Fredoka;margin-top:14px"></p></section>
+<footer><p>Little Nest</p><small>Made with love for little ones. Cash on delivery available.</small></footer>
+<div class="ov" id="ov"><div id="box"></div></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),R=n=>'Rs. '+Number(n).toLocaleString('en-PK');
+let P=[],cat='All',SHIP=200,FREE=5000,cart=[];try{cart=JSON.parse(localStorage.getItem('ln')||'[]')}catch{}
+const prod=id=>P.find(p=>p.id===id),left=p=>Object.values(p.sizes).reduce((a,b)=>a+b,0);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2400)};
+// hero: letters pop in once, hearts float
+$('#h1').innerHTML=[...$('#h1').textContent].map((c,i)=>c==' '?' ':`<span style="animation-delay:${i*45}ms">${c}</span>`).join('');
+['💜','💛','⭐','🎀','🧸'].forEach((e,i)=>{for(let k=0;k<3;k++){const s=document.createElement('span');s.className='fl';s.textContent=e;s.style.cssText=`left:${(i*20+k*7+Math.random()*8)%96}%;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;$('#hero').appendChild(s)}});
+const art=p=>p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:`<span class="em">${esc(p.emoji)}</span>`;
+function grid(){const cs=['All',...new Set(P.map(p=>p.cat))];
+ $('#chips').innerHTML=cs.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('#grid').innerHTML=P.filter(p=>cat==='All'||p.cat===cat).map(p=>`<article class="card" data-id="${p.id}" tabindex="0"><div class="pic">${art(p)}${p.old?'<b class="tag">Sale</b>':''}${left(p)?'':'<b class="tag sold">Sold out</b>'}</div><h3>${esc(p.name)}</h3><p class="pr">${R(p.price)}${p.old?`<s>${R(p.old)}</s>`:''}</p></article>`).join('')||'<p>Nothing here yet. Check back soon!</p>'}
+fetch('/api/shop').then(r=>r.json()).then(d=>{P=d.products;SHIP=d.ship;FREE=d.free;grid();cart=cart.filter(c=>prod(c.id));badge();
+ const t=`Delivery ${R(SHIP)}, free above ${R(FREE)}`;$('#shipmsg').textContent=t;$('#rb').innerHTML=Array(8).fill(`Cash on delivery 💛 ${t} 🧸 New styles every week ⭐ `).join('')});
+$('#chips').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;grid()}};
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)view(c.dataset.id)};
+$('#grid').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.id)view(e.target.dataset.id)};
+const open=h=>{$('#box').innerHTML=h;$('#ov').classList.add('on')},close=()=>$('#ov').classList.remove('on');
+$('#ov').onclick=e=>{if(e.target.id==='ov'||e.target.closest('.x'))close()};document.onkeydown=e=>{if(e.key==='Escape')close()};
+function view(id){const p=prod(id);let sz='';
+ open(`<div class="modal" style="margin:auto"><button class="x" aria-label="Close">✕</button><div class="pic" style="max-width:260px;margin:0 auto 14px">${art(p)}</div><h2 style="font-size:1.8rem">${esc(p.name)}</h2><p class="pr" style="margin:0">${R(p.price)}${p.old?`<s>${R(p.old)}</s>`:''}</p><p>${esc(p.desc)}</p><b>Choose a size</b><div class="sz">${Object.entries(p.sizes).map(([s,n])=>`<button data-s="${esc(s)}" ${n?'':'disabled'}>${esc(s)}</button>`).join('')}</div><p class="err" id="e1"></p><button class="btn" id="add">Add to cart</button></div>`);
+ $('#box').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){sz=b.dataset.s;document.querySelectorAll('.sz button').forEach(x=>x.classList.toggle('on',x===b))}};
+ $('#add').onclick=()=>{if(!sz)return $('#e1').textContent='Pick a size first.';const l=cart.find(c=>c.id===id&&c.size===sz);if(l){if(l.qty>=p.sizes[sz])return $('#e1').textContent='That is all we have in this size.';l.qty++}else cart.push({id,size:sz,qty:1});persist();close();toast('Added to your nest 🧸')}}
+function persist(){localStorage.setItem('ln',JSON.stringify(cart));badge()}
+function badge(){$('#n').textContent=cart.reduce((a,c)=>a+c.qty,0);$('#bag').classList.remove('bump');void $('#bag').offsetWidth;$('#bag').classList.add('bump')}
+const sums=()=>{const s=cart.reduce((a,c)=>a+prod(c.id).price*c.qty,0),sh=!s||s>=FREE?0:SHIP;return{s,sh,t:s+sh}};
+function showCart(){const {s,sh,t}=sums();
+ open(`<div class="drawer"><button class="x" aria-label="Close">✕</button><h2>Your nest</h2>${cart.length?cart.map((c,i)=>{const p=prod(c.id);return`<div class="row">${p.image?art(p):`<span class="em">${esc(p.emoji)}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><br><small>${esc(c.size)} / ${R(p.price)}</small></div><span class="q"><button data-m="${i}" aria-label="Less">-</button>${c.qty}<button data-p="${i}" aria-label="More">+</button></span></div>`}).join('')+`<div class="tot" style="margin-top:14px"><span>Items</span><span>${R(s)}</span></div><div class="tot"><span>Delivery</span><span>${sh?R(sh):'Free'}</span></div><div class="tot big"><span>Total</span><span>${R(t)}</span></div><button class="btn" style="width:100%;margin-top:14px;text-align:center" data-go="1">Checkout</button>`:'<p>Your cart is empty. Pick something cozy from the shop.</p>'}</div>`);
+ $('#box').onclick=e=>{const g=e.target;if(g.dataset.m!==undefined){const c=cart[+g.dataset.m];if(--c.qty<1)cart.splice(+g.dataset.m,1);persist();showCart()}
+  if(g.dataset.p!==undefined){const c=cart[+g.dataset.p];if(c.qty<prod(c.id).sizes[c.size])c.qty++;else toast('No more in stock');persist();showCart()}if(g.dataset.go)checkout()}}
+$('#bag').onclick=showCart;
+function checkout(){const {t}=sums();
+ open(`<div class="modal"><button class="x" aria-label="Close">✕</button><h2 style="font-size:1.8rem">Almost there!</h2><form id="cf"><label>Your name</label><input name="name" required maxlength="80"><label>Phone (for the courier)</label><input name="phone" type="tel" required placeholder="03xx xxxxxxx"><label>Email (for your order receipt, optional)</label><input name="email" type="email"><label>City</label><input name="city" required><label>Full address</label><textarea name="address" rows="2" required></textarea><label>Note for us (optional)</label><input name="note"><div class="cod">💛 Cash on delivery: pay ${R(t)} when your parcel arrives.</div><p class="err" id="e2"></p><button class="btn" style="width:100%">Place order</button></form></div>`);
+ $('#box').onclick=null;
+ $('#cf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('.btn');b.disabled=true;
+  const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,items:cart})}),d=await r.json();b.disabled=false;
+  if(!r.ok)return $('#e2').textContent=d.err;cart=[];persist();
+  open(`<div class="modal" style="text-align:center"><div style="font-size:4rem">🎉</div><h2>Thank you!</h2><p>Your order number is</p><p style="font:700 2rem Fredoka;color:var(--lavd);margin:0">${esc(d.no)}</p><p>Total to pay on delivery: <b>${R(d.total)}</b>.${f.email?' We emailed you a receipt.':''}</p><button class="btn x2" style="margin-top:6px">Keep shopping</button></div>`);$('.x2').onclick=close}}
+$('#tf').onsubmit=async e=>{e.preventDefault();const r=await fetch(`/api/track?no=${encodeURIComponent($('#tno').value.trim())}&phone=${encodeURIComponent($('#tph').value)}`),d=await r.json();
+ $('#tres').textContent=r.ok?`${d.no} is ${({pending:'received and waiting to be confirmed',confirmed:'confirmed and being packed',shipped:'on its way to you',delivered:'delivered',cancelled:'cancelled'})[d.status]}.`:d.err}
+</script></body></html>

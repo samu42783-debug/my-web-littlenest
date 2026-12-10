@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LittleNest Admin</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FEF9EC;--lav:#9E7BAE;--lavd:#7d5d8e;--lavl:#EADFF0;--sun:#FCCB66;--cocoa:#6b4528}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--cocoa);font:500 15px/1.5 Quicksand,sans-serif}
+h1,h2,button,th{font-family:Fredoka,sans-serif}button{cursor:pointer;border:0;font-size:.95rem;border-radius:99px;padding:8px 18px;background:var(--lav);color:#fff;font-weight:600}
+button.s{background:var(--sun);color:var(--cocoa)}button.g{background:var(--lavl);color:var(--lavd)}button.d{background:#f4c7c3;color:#8c1d18}
+input,select,textarea{font:inherit;padding:9px 12px;border:2px solid var(--lavl);border-radius:12px;width:100%;background:#fff;color:var(--cocoa)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#fff;border-bottom:3px dotted var(--lavl);position:sticky;top:0;z-index:5;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:1.5rem;color:var(--lav)}.live{font-weight:700}.live:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#bbb;margin-right:6px}.live.on:before{background:#3cb371;animation:pl 1.5s infinite}@keyframes pl{50%{box-shadow:0 0 0 6px #3cb37133}}
+main{padding:22px 24px;max-width:1150px;margin:auto}.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tabs button{background:#fff;color:var(--lavd);border:2px solid var(--lavl)}.tabs .on{background:var(--lav);color:#fff;border-color:var(--lav)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}.stat{background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 4px 0 var(--lavl)}.stat b{font:600 1.7rem Fredoka;color:var(--lavd);display:block}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 0 var(--lavl)}.card.new{animation:flash 2.5s}@keyframes flash{from{background:#fff0c4}}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--lavl);vertical-align:top}th{background:var(--lavl);color:var(--lavd)}
+.pill{padding:2px 12px;border-radius:99px;font-weight:700;font-size:.85rem;background:var(--lavl)}.pending{background:#ffe3a3}.confirmed{background:#cfe8ff}.shipped{background:#e0d4f5}.delivered{background:#c9efd3}.cancelled{background:#f4c7c3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .w{grid-column:1/-1}label{font-weight:700;font-size:.85rem;display:block;margin:4px 0 2px}
+#login{max-width:340px;margin:12vh auto;text-align:center}.err{color:#b3261e;font-weight:700}
+#toast{position:fixed;top:70px;right:20px;background:var(--cocoa);color:#fff;padding:14px 22px;border-radius:18px;z-index:9;display:none;font-weight:700;box-shadow:0 8px 20px #0003}
+.sm{font-size:.85rem;color:#8a735c}.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}table{font-size:.85rem}}
+</style></head><body>
+<div id="login" class="card"><h1 style="color:var(--lav)">LittleNest Admin 🧸</h1><p>Enter your admin password</p><input type="password" id="pw" autofocus><p class="err" id="le"></p><button id="lb">Log in</button></div>
+<div id="app" hidden><header><h1>LittleNest Admin 🧸</h1><span class="live" id="live">connecting...</span><span><button class="g" id="snd">Sound: on</button> <button class="g" id="out">Log out</button></span></header>
+<main><div class="stats" id="stats"></div><div class="tabs"><button data-t="orders" class="on">Orders</button><button data-t="products">Inventory</button><button data-t="customers">Customers</button></div><div id="view"></div></main></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),R=n=>'Rs. '+Number(n).toLocaleString('en-PK');
+let D={orders:[],products:[],customers:[]},tab='orders',sound=true,es,edit=null;
+const api=async(u,b)=>{const r=await fetch(u,{method:b?'POST':'GET',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});if(r.status===401&&u!=='/api/admin/login'){location.reload();throw 0}return r.json()};
+$('#lb').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login()};
+async function login(){const d=await api('/api/admin/login',{password:$('#pw').value});if(d.ok)start();else $('#le').textContent=d.err}
+async function start(){$('#login').hidden=true;$('#app').hidden=false;await load();live();if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}
+const load=async()=>{D=await api('/api/admin/data');draw()};
+function live(){es=new EventSource('/api/admin/stream');es.onopen=()=>{$('#live').textContent='Live: you will be alerted for new orders';$('#live').classList.add('on')};es.onerror=()=>{$('#live').textContent='Reconnecting...';$('#live').classList.remove('on')};
+ es.addEventListener('order',e=>{const o=JSON.parse(e.data);D.orders.unshift(o);load().then(()=>{document.querySelector('.card')?.classList.add('new')});
+  const t=`New order ${o.no}: ${o.customer.name}, ${R(o.total)}`;const el=$('#toast');el.textContent='🛍️ '+t;el.style.display='block';setTimeout(()=>el.style.display='none',8000);
+  if(sound)beep();document.title='(1) New order!';setTimeout(()=>document.title='LittleNest Admin',8000);
+  if('Notification' in window&&Notification.permission==='granted')new Notification('LittleNest',{body:t})})}
+function beep(){try{const a=new AudioContext();[660,880,1100].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.18+.25);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+.3)})}catch{}}
+$('#snd').onclick=e=>{sound=!sound;e.target.textContent='Sound: '+(sound?'on':'off');if(sound)beep()};
+$('#out').onclick=async()=>{await api('/api/admin/logout',{});location.reload()};
+document.querySelector('.tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;edit=null;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));draw()}};
+const low=p=>Object.values(p.sizes).some(n=>n<=2),tot=p=>Object.values(p.sizes).reduce((a,b)=>a+b,0);
+function draw(){const today=new Date().toDateString(),to=D.orders.filter(o=>new Date(o.date).toDateString()===today),ok=D.orders.filter(o=>o.status!=='cancelled');
+ $('#stats').innerHTML=[['Orders today',to.length],['Revenue today',R(to.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+o.total,0))],['Waiting to confirm',D.orders.filter(o=>o.status==='pending').length],['Low stock items',D.products.filter(low).length],['Customers',D.customers.length]].map(([a,b])=>`<div class="stat">${a}<b>${b}</b></div>`).join('');
+ $('#view').innerHTML=tab==='orders'?orders():tab==='products'?products():customers();bind()}
+function orders(){return D.orders.length?D.orders.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>${esc(o.no)}</b> <span class="pill ${o.status}">${o.status}</span><br><span class="sm">${new Date(o.date).toLocaleString()}</span></div><div><select data-o="${esc(o.no)}">${['pending','confirmed','shipped','delivered','cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
+<p><b>${esc(o.customer.name)}</b> | <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a> ${o.customer.email?'| '+esc(o.customer.email):''}<br>${esc(o.customer.address)}, ${esc(o.customer.city)}${o.customer.note?`<br><i>Note: ${esc(o.customer.note)}</i>`:''}</p>
+<p>${o.items.map(i=>`${esc(i.name)} (${esc(i.size)}) x ${i.qty}`).join('<br>')}</p><b>Total: ${R(o.total)}</b> <span class="sm">(delivery ${o.shipping?R(o.shipping):'free'}, ${o.payment})</span></div>`).join(''):'<div class="card">No orders yet. This page will ping you the moment one arrives.</div>'}
+function products(){if(edit)return form(edit);return `<p><button class="s" data-new="1">+ Add product</button></p><table><tr><th></th><th>Product</th><th>Price</th><th>Stock by size</th><th></th></tr>${D.products.map(p=>`<tr><td>${p.image?`<img class="thumb" src="${esc(p.image)}">`:esc(p.emoji)}</td><td><b>${esc(p.name)}</b><br><span class="sm">${esc(p.cat)}${p.active?'':' (hidden)'}</span></td><td>${R(p.price)}</td><td>${Object.entries(p.sizes).map(([s,n])=>`<span class="pill" style="${n<=2?'background:#f4c7c3':''}">${esc(s)}: ${n}</span>`).join(' ')}</td><td><button class="g" data-e="${p.id}">Edit</button></td></tr>`).join('')}</table>`}
+function form(p){const sz=Object.entries(p.sizes||{}).map(([s,n])=>s+':'+n).join(', ');return `<div class="card"><h2>${p.id?'Edit':'New'} product</h2><div class="grid2"><div class="w"><label>Name</label><input id="f-name" value="${esc(p.name)}"></div><div><label>Category</label><input id="f-cat" value="${esc(p.cat)}"></div><div><label>Emoji (used if no photo)</label><input id="f-emoji" value="${esc(p.emoji)}" maxlength="4"></div><div><label>Price (Rs.)</label><input id="f-price" type="number" value="${p.price||''}"></div><div><label>Old price (Rs., optional, shows Sale)</label><input id="f-old" type="number" value="${p.old||''}"></div><div class="w"><label>Sizes and stock (example: 0-3M:5, 3-6M:4)</label><input id="f-sz" value="${esc(sz)}"></div><div class="w"><label>Description</label><textarea id="f-desc" rows="2">${esc(p.desc)}</textarea></div><div class="w"><label>Photo</label><input type="file" id="f-file" accept="image/png,image/jpeg,image/webp"><input type="hidden" id="f-img" value="${esc(p.image)}"><span class="sm" id="f-st">${p.image?'Photo set. Choose a file to replace it.':''}</span></div><div><label><input type="checkbox" id="f-act" style="width:auto" ${p.active!==false?'checked':''}> Visible in shop</label></div></div><p class="err" id="f-err"></p><button class="s" data-save="${p.id||''}">Save</button> <button class="g" data-cancel="1">Cancel</button> ${p.id?`<button class="d" data-del="${p.id}">Delete</button>`:''}</div>`}
+function customers(){return `<table><tr><th>Name</th><th>Phone / Email</th><th>Address</th><th>Orders</th><th>Spent</th></tr>${D.customers.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}<br>${esc(c.email)}</td><td>${esc(c.address)}, ${esc(c.city)}</td><td>${c.orders}</td><td>${R(c.spent)}</td></tr>`).join('')||'<tr><td colspan="5">No customers yet.</td></tr>'}</table>`}
+function bind(){const v=$('#view');
+ v.querySelectorAll('select[data-o]').forEach(s=>s.onchange=async()=>{await api('/api/admin/order',{no:s.dataset.o,status:s.value});load()});
+ v.onclick=async e=>{const d=e.target.dataset;
+  if(d.new){edit={sizes:{},active:true,emoji:'🧸'};draw()}
+  if(d.e){edit=structuredClone(D.products.find(p=>p.id===d.e));draw()}
+  if(d.cancel){edit=null;draw()}
+  if(d.del&&confirm('Delete this product for good?')){await api('/api/admin/product/delete',{id:d.del});edit=null;load()}
+  if(d.save!==undefined){const sizes={};$('#f-sz').value.split(',').forEach(x=>{const [k,n]=x.split(':');if(k&&k.trim())sizes[k.trim()]=+n||0});
+   const r=await api('/api/admin/product',{id:d.save||undefined,name:$('#f-name').value,cat:$('#f-cat').value,emoji:$('#f-emoji').value,price:$('#f-price').value,old:$('#f-old').value,sizes,desc:$('#f-desc').value,image:$('#f-img').value,active:$('#f-act').checked});
+   if(r.err)$('#f-err').textContent=r.err;else{edit=null;load()}}};
+ const f=$('#f-file');if(f)f.onchange=()=>{const fr=new FileReader();fr.onload=async()=>{$('#f-st').textContent='Uploading...';const r=await api('/api/admin/upload',{data:fr.result});if(r.url){$('#f-img').value=r.url;$('#f-st').textContent='Photo uploaded.'}else $('#f-st').textContent=r.err};fr.readAsDataURL(f.files[0])}}
+fetch('/api/admin/data',{credentials:'same-origin'}).then(r=>{if(r.ok)start()});
+</script></body></html>
